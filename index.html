@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Khaled Saeed | Modeling • Commercials • Acting</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'Cairo', 'serif'],
+            arabic: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#111115',
+            surface: '#16161c',
+            champagne: '#d4af37',
+            goldSoft: '#f3e5ab',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0a0a0c;
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+    html[dir="ltr"] .editorial-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    html[dir="rtl"] .editorial-heading {
+      font-family: 'Cairo', sans-serif;
+    }
+    .glass-panel {
+      background: rgba(22, 22, 28, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #f7e9b7 0%, #d4af37 52%, #a67c1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .look-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .look-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    .drag-over {
+      border-color: #d4af37 !important;
+      background-color: rgba(212, 175, 55, 0.08) !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200 overflow-x-hidden">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-zinc-900/95 border border-amber-400/45 text-sm text-zinc-100 shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="toast-message">Updated</span>
+  </div>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/92 backdrop-blur-md items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <button onclick="forceCloseLightbox()" class="self-end mb-3 p-2.5 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 transition cursor-pointer" aria-label="Close Lightbox">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Full Look Preview" class="max-h-[76vh] w-auto max-w-full rounded-2xl object-contain border border-white/10 shadow-2xl" />
+      <div class="mt-4 text-center max-w-xl">
+        <span id="lightbox-tag" class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-1.5"></span>
+        <h4 id="lightbox-title" class="text-lg sm:text-xl font-bold text-white"></h4>
+        <p id="lightbox-desc" class="text-sm text-zinc-400 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-obsidian/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Monogram -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300/20 to-amber-600/10 border border-amber-400/35 flex items-center justify-center font-bold text-amber-300 tracking-wider group-hover:border-amber-400 transition">
+          AKS
+        </div>
+        <div class="leading-tight">
+          <span class="block font-bold text-sm sm:text-base tracking-wide text-white" data-i18n="navName">AHMED KHALED SAEED</span>
+          <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-i18n="navRole">Modeling • Commercials • Acting</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-300">
+        <a href="#comp-card" class="hover:text-amber-300 transition" data-i18n="navCompCard">Comp Card</a>
+        <a href="#gallery" class="hover:text-amber-300 transition" data-i18n="navPortfolio">Lookbook (8)</a>
+        <a href="#showreel" class="hover:text-amber-300 transition" data-i18n="navShowreel">Intro Slate</a>
+        <a href="#booking" class="hover:text-amber-300 transition" data-i18n="navBooking">Booking</a>
+      </nav>
+
+      <!-- Actions: EN/AR Toggle & Direct WhatsApp -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-xs sm:text-sm font-semibold text-amber-300 flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span id="lang-label">العربية</span>
+        </button>
+        <a href="https://wa.me/201010737337?text=Hello%20Ahmed%2C%20I%20saw%20your%20talent%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/15">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="bookBtn">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top">
+    <!-- Hero & Digital Comp Card -->
+    <section id="comp-card" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+      <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[560px] h-[360px] bg-amber-500/10 blur-[130px] rounded-full"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Column: Editorial Bio & Stats -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="availabilityBadge">Available for Commercials, Modeling & Acting across Egypt</span>
+            </div>
+
+            <div>
+              <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-zinc-400 mb-2" data-i18n="heroSubtitle">
+                MODELING • COMMERCIALS • ACTING
+              </p>
+              <h1 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                <span data-i18n="heroFirstName">AHMED KHALED</span>
+                <span class="block gold-text mt-1" data-i18n="heroLastName">SAEED</span>
+              </h1>
+            </div>
+
+            <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="heroBio">
+              Trilingual Egyptian commercial talent and model (Arabic, English & Spanish) bringing natural camera presence, expressive range, and effortless adaptability—from clean studio streetwear to sharp evening wear and dynamic action shoots.
+            </p>
+
+            <!-- Digital Comp Card Panel -->
+            <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <span class="text-xs uppercase tracking-[0.2em] text-amber-300 font-bold" data-i18n="compCardHeader">DIGITAL COMP CARD / STATS</span>
+                <button onclick="copyCompCardText()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-amber-400/15 border border-white/10 hover:border-amber-400/40 text-xs text-zinc-200 hover:text-amber-300 flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="copyBioBtn">Copy Comp Card</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5">
+                  <span class="block text-[11px] uppercase tracking-wider text-zinc-400" data-i18n="statHeightLabel">Height</span>
+                  <span class="block text-lg font-bold text-white mt-0.5" data-i18n="statHeightVal">172 cm</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5">
+                  <span class="block text-[11px] uppercase tracking-wider text-zinc-400" data-i18n="statBaseLabel">Base</span>
+                  <span class="block text-lg font-bold text-white mt-0.5" data-i18n="statBaseVal">Egypt</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 col-span-2 sm:col-span-1">
+                  <span class="block text-[11px] uppercase tracking-wider text-zinc-400" data-i18n="statLangLabel">Languages</span>
+                  <span class="block text-sm font-bold text-amber-200 mt-1" data-i18n="statLangVal">Arabic (EG), English, Spanish</span>
+                </div>
+              </div>
+
+              <!-- Direct Contact Bar inside Comp Card -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <a href="https://wa.me/201010737337" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 text-xs sm:text-sm text-emerald-200 transition">
+                  <span class="flex items-center gap-2 font-medium">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                    <span dir="ltr">+201010737337</span>
+                  </span>
+                  <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">WhatsApp</span>
+                </a>
+
+                <a href="https://instagram.com/akhaledd14" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/15 border border-pink-500/25 text-xs sm:text-sm text-pink-200 transition">
+                  <span class="flex items-center gap-2 font-medium">
+                    <i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i>
+                    <span dir="ltr">@akhaledd14</span>
+                  </span>
+                  <span class="text-[11px] uppercase tracking-wider text-pink-400 font-semibold">Instagram</span>
+                </a>
+              </div>
+
+              <!-- Signature Looks Pills -->
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5" data-i18n="statLooksLabel">Signature Looks & Categories</span>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg bg-zinc-800/90 border border-white/10 text-xs font-medium text-zinc-200" data-i18n="look1">Streetwear</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-zinc-800/90 border border-white/10 text-xs font-medium text-zinc-200" data-i18n="look2">Urban Casual</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-zinc-800/90 border border-white/10 text-xs font-medium text-zinc-200" data-i18n="look3">Smart / Evening</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-zinc-800/90 border border-white/10 text-xs font-medium text-zinc-200" data-i18n="look4">Lifestyle & Action</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary CTA Row -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#gallery" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-amber-400/15">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span data-i18n="ctaGallery">View 8 Selected Looks</span>
+              </a>
+              <a href="#booking" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-white font-semibold text-sm flex items-center gap-2 transition">
+                <i data-lucide="send" class="w-4 h-4 text-amber-300"></i>
+                <span data-i18n="ctaContact">Send Casting Brief</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Lead Comp Card Shot (IMG_6410.jpeg) -->
+          <div class="lg:col-span-5">
+            <div class="glass-panel rounded-3xl p-3.5 sm:p-4 border border-white/10 shadow-2xl">
+              <div
+                id="hero-dropzone"
+                class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-zinc-900 group border border-white/5"
+                ondragover="handleDragOver(event, 'hero-dropzone')"
+                ondragleave="handleDragLeave(event, 'hero-dropzone')"
+                ondrop="handleHeroDrop(event)"
+              >
+                <img
+                  id="hero-photo-img"
+                  src=""
+                  alt="Ahmed Khaled Saeed — Black VISION Hoodie Center Shot"
+                  class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-[1.02]"
+                />
+
+                <!-- Overlay Controls -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-5 flex items-end justify-between gap-3">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-1.5" data-i18n="heroCardTag">
+                      Lead Shot • IMG_6410
+                    </span>
+                    <h2 class="text-white font-bold text-base sm:text-lg leading-tight" data-i18n="heroCardTitle">Black VISION Hoodie — Center</h2>
+                    <p class="text-zinc-300 text-xs mt-0.5" data-i18n="heroCardHint">Drop or upload IMG_6410.jpeg here</p>
+                  </div>
+
+                  <label for="hero-photo-input" class="shrink-0 cursor-pointer px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold flex items-center gap-1.5 transition shadow-lg">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="uploadBtn">Load Photo</span>
+                  </label>
+                  <input id="hero-photo-input" type="file" accept="image/*" class="hidden" onchange="handleHeroFileSelect(event)" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected 8-Photo Lookbook Gallery Section -->
+    <section id="gallery" class="py-16 sm:py-24 border-t border-white/5 bg-charcoal/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Header + One-Click Batch Uploader -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-amber-300 font-bold" data-i18n="galleryEyebrow">CURATED 8-SHOT LOOKBOOK</span>
+            <h2 class="editorial-heading text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="galleryTitle">Selected Portfolio Looks</h2>
+            <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="gallerySubtitle">
+              Organized into your 3 strongest casting categories. Select all 8 of your photos at once using the batch button—or drop each photo onto its matching card—and your browser will save them automatically.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="batch-upload-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition shadow-lg shadow-amber-400/15">
+              <i data-lucide="images" class="w-4 h-4"></i>
+              <span data-i18n="batchUploadBtn">Batch Load All 8 Photos</span>
+            </label>
+            <input id="batch-upload-input" type="file" accept="image/*" multiple class="hidden" onchange="handleBatchUpload(event)" />
+
+            <button onclick="resetSavedPhotos()" class="px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition cursor-pointer" title="Reset placeholders">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="resetBtn">Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8" role="tablist">
+          <button onclick="filterGallery('all', this)" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-zinc-950 transition cursor-pointer" data-i18n="tabAll">
+            All Looks (8)
+          </button>
+          <button onclick="filterGallery('studio', this)" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer" data-i18n="tabStudio">
+            Studio & Streetwear (5)
+          </button>
+          <button onclick="filterGallery('smart', this)" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer" data-i18n="tabSmart">
+            Smart & Evening (2)
+          </button>
+          <button onclick="filterGallery('lifestyle', this)" class="filter-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer" data-i18n="tabLifestyle">
+            Lifestyle & Action (1)
+          </button>
+        </div>
+
+        <!-- 8-Slot Portfolio Grid -->
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Dynamically rendered with bilingual labels, drag-and-drop, and localStorage persistence -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Trilingual Intro Slate & Showreel Section -->
+    <section id="showreel" class="py-16 sm:py-24 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left: Trilingual Casting Slate Script -->
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-amber-300 font-bold">
+                <i data-lucide="film" class="w-4 h-4"></i>
+                <span data-i18n="reelEyebrow">TRILINGUAL CASTING SLATE & REEL</span>
+              </span>
+              <h2 class="editorial-heading text-2xl sm:text-3xl font-bold text-white" data-i18n="reelTitle">Intro Video & Self-Tape Script</h2>
+              <p class="text-zinc-300 text-sm sm:text-base leading-relaxed" data-i18n="reelDesc">
+                Speaking Arabic, English, and Spanish gives you a major edge in regional and international commercials. Use this ready-to-record 30-second intro slate below, and preview your video right here.
+              </p>
+
+              <!-- Script Language Switcher -->
+              <div class="rounded-2xl bg-zinc-950/90 border border-white/10 p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex gap-1.5">
+                    <button onclick="switchScript('en')" id="script-btn-en" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-zinc-950 cursor-pointer">English</button>
+                    <button onclick="switchScript('ar')" id="script-btn-ar" class="px-3 py-1 rounded-lg text-xs font-medium bg-zinc-800 text-zinc-300 hover:text-white cursor-pointer">العربية</button>
+                    <button onclick="switchScript('es')" id="script-btn-es" class="px-3 py-1 rounded-lg text-xs font-medium bg-zinc-800 text-zinc-300 hover:text-white cursor-pointer">Español</button>
+                  </div>
+                  <button onclick="copyScript()" class="text-xs text-amber-300 hover:underline flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="copyShort">Copy</span>
+                  </button>
+                </div>
+                <p id="script-text" class="text-sm text-zinc-200 leading-relaxed italic">
+                  "Hi, I’m Ahmed Khaled Saeed. I’m 172 cm tall, based in Egypt, and available for commercials, modeling, and acting. I speak Arabic, English, and Spanish. Thank you!"
+                </p>
+              </div>
+
+              <div>
+                <label for="reel-video-input" class="cursor-pointer px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                  <span data-i18n="uploadReelBtn">Preview Local Intro Video</span>
+                </label>
+                <input id="reel-video-input" type="file" accept="video/*" class="hidden" onchange="handleVideoUpload(event)" />
+              </div>
+            </div>
+
+            <!-- Right: Video Player Box -->
+            <div class="lg:col-span-6">
+              <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 flex flex-col items-center justify-center p-6 text-center">
+                <video id="reel-player" controls class="hidden w-full h-full object-cover rounded-xl"></video>
+
+                <div id="reel-placeholder" class="space-y-3 max-w-md">
+                  <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center mx-auto text-amber-300">
+                    <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                  </div>
+                  <h3 class="text-white font-semibold text-base sm:text-lg" data-i18n="reelPlaceholderTitle">Showreel / Self-Tape Preview</h3>
+                  <p class="text-zinc-400 text-xs sm:text-sm" data-i18n="reelPlaceholderSub">
+                    Load your 30–45s intro slate or commercial scene from your phone/PC to preview it directly inside your portfolio.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Booking & Contact Section -->
+    <section id="booking" class="py-16 sm:py-24 border-t border-white/5 bg-charcoal/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-300 font-bold" data-i18n="contactEyebrow">CASTING & BOOKINGS</span>
+          <h2 class="editorial-heading text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="contactTitle">Book Ahmed Khaled Saeed</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-3" data-i18n="contactSubtitle">
+            Reach out directly via WhatsApp or Instagram for commercial shoots, lookbooks, brand campaigns, and acting auditions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Direct Contact Details Card -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+            <div class="space-y-4">
+              <h3 class="text-lg font-bold text-white" data-i18n="directChannelsTitle">Direct Contact Channels</h3>
+
+              <!-- Phone / WhatsApp -->
+              <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span data-i18n="phoneLabel">Phone / WhatsApp</span>
+                  </span>
+                  <button onclick="copyTextValue('+201010737337')" class="text-xs text-amber-300 hover:underline flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span data-i18n="copyShort">Copy</span>
+                  </button>
+                </div>
+                <p class="text-white font-bold text-base sm:text-lg" dir="ltr">+201010737337</p>
+              </div>
+
+              <!-- Instagram -->
+              <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
+                    <span data-i18n="instaLabel">Instagram</span>
+                  </span>
+                  <button onclick="copyTextValue('@akhaledd14')" class="text-xs text-amber-300 hover:underline flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span data-i18n="copyShort">Copy</span>
+                  </button>
+                </div>
+                <p class="text-white font-bold text-base sm:text-lg" dir="ltr">@akhaledd14</p>
+              </div>
+
+              <!-- Languages & Height Summary -->
+              <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-1.5">
+                <span class="text-xs uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span data-i18n="langSummaryLabel">Spoken Languages</span>
+                </span>
+                <p class="text-zinc-200 font-semibold text-sm" data-i18n="langSummaryVal">Arabic (Egyptian) • English • Spanish</p>
+              </div>
+            </div>
+
+            <!-- Instant Action Buttons -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <a href="https://wa.me/201010737337?text=Hello%20Ahmed%2C%20I%20would%20like%20to%20book%20you%20for%20a%20shoot." target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/15">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="waBtn">Chat on WhatsApp</span>
+              </a>
+              <a href="https://instagram.com/akhaledd14" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                <i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i>
+                <span data-i18n="igBtn">@akhaledd14</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Instant WhatsApp Casting Brief Generator -->
+          <form onsubmit="handleWhatsAppBriefSubmit(event)" class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+            <h3 class="text-lg font-bold text-white" data-i18n="formTitle">Send a Casting Brief via WhatsApp</h3>
+
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5" data-i18n="formNameLabel">Production / Brand / Casting Director</label>
+              <input id="brief-sender" type="text" required placeholder="e.g. Cairo Production House" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5" data-i18n="formTypeLabel">Project Type</label>
+              <select id="brief-type" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400/60">
+                <option value="TV / Digital Commercial" data-i18n="optComm">TV / Digital Commercial</option>
+                <option value="Fashion / Streetwear Modeling" data-i18n="optModel">Fashion / Streetwear Modeling</option>
+                <option value="Acting Role / Series / Film" data-i18n="optAct">Acting Role / Series / Film</option>
+                <option value="Brand Campaign / Lifestyle Shoot" data-i18n="optLife">Brand Campaign / Lifestyle Shoot</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5" data-i18n="formMsgLabel">Shoot Details, Location & Dates</label>
+              <textarea id="brief-details" rows="3" required placeholder="Location, shoot dates, and look requirements..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-amber-400/15 cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span data-i18n="formSubmit">Send Brief on WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8 text-center text-xs text-zinc-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="year"></span> <span class="text-zinc-300 font-semibold">Ahmed Khaled Saeed</span>. <span data-i18n="footerRights">All rights reserved.</span></p>
+      <p dir="ltr">+201010737337 • @akhaledd14 • Egypt</p>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    let currentLang = 'en';
+    let currentFilter = 'all';
+    let currentScriptLang = 'en';
+
+    // Generate sleek custom SVG data-URI placeholders tailored to each of Ahmed's 8 selected photos
+    function createStyledPlaceholder(code, labelTop, labelMain, bgHex, accentHex) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1066" viewBox="0 0 800 1066">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgHex}"/>
+              <stop offset="100%" stop-color="#0a0a0c"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="1066" fill="url(#g)"/>
+          <rect x="36" y="36" width="728" height="994" rx="28" fill="none" stroke="${accentHex}" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 8"/>
+          <circle cx="400" cy="410" r="54" fill="${accentHex}" fill-opacity="0.12" stroke="${accentHex}" stroke-opacity="0.45" stroke-width="2"/>
+          <path d="M382 418 L396 402 L408 414 L416 405 L424 418 Z" fill="${accentHex}"/>
+          <circle cx="392" cy="396" r="4" fill="${accentHex}"/>
+          <text x="400" y="510" fill="${accentHex}" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="4" text-anchor="middle">${code}</text>
+          <text x="400" y="552" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">${labelTop}</text>
+          <text x="400" y="590" fill="#a1a1aa" font-family="sans-serif" font-size="20" text-anchor="middle">${labelMain}</text>
+          <text x="400" y="655" fill="${accentHex}" font-family="sans-serif" font-size="16" font-weight="600" text-anchor="middle">Drop photo or click "Load Photo"</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // All 8 Selected Photos mapped cleanly by category and exact filename reference
+    const galleryItems = [
+      {
+        id: 'look-1',
+        fileHint: 'IMG_6410.jpeg',
+        category: 'studio',
+        defaultImage: createStyledPlaceholder('STUDIO • 01', 'Black VISION Hoodie', 'Center Front Stance (IMG_6410)', '#18181f', '#d4af37'),
+        image: null,
+        en: {
+          tag: 'Studio & Streetwear',
+          title: 'Black VISION Hoodie — Center',
+          desc: 'Clean white-backdrop studio frame highlighting balanced posture and direct camera presence.'
+        },
+        ar: {
+          tag: 'ستوديو وستريت وير',
+          title: 'هودي VISION أسود — وقفة أمامية',
+          desc: 'لقطة ستوديو بخلفية بيضاء نظيفة تبرز الوقفة المتوازنة والحضور المباشر أمام الكاميرا.'
+        }
+      },
+      {
+        id: 'look-2',
+        fileHint: 'IMG_6413.jpeg',
+        category: 'studio',
+        defaultImage: createStyledPlaceholder('STUDIO • 02', 'Black VISION Hoodie', 'Hood Up Editorial (IMG_6413)', '#15151c', '#f3e5ab'),
+        image: null,
+        en: {
+          tag: 'Studio & Streetwear',
+          title: 'Black VISION Hoodie — Hood Up',
+          desc: 'Dynamic upper-body movement holding the hood, ideal for streetwear and youth apparel campaigns.'
+        },
+        ar: {
+          tag: 'ستوديو وستريت وير',
+          title: 'هودي VISION أسود — حركة الهودي',
+          desc: 'لقطة حركية معبّرة بالهودي مناسبة لإعلانات براندات الملابس الشبابية والستريت وير.'
+        }
+      },
+      {
+        id: 'look-3',
+        fileHint: 'IMG_6409.jpeg',
+        category: 'studio',
+        defaultImage: createStyledPlaceholder('STUDIO • 03', 'Black VISION Hoodie', 'Close-Up Profile (IMG_6409)', '#181820', '#e5b84b'),
+        image: null,
+        en: {
+          tag: 'Studio & Streetwear',
+          title: 'Black VISION Hoodie — Close-Up',
+          desc: 'Tighter studio framing emphasizing facial features, gaze direction, and clean lighting.'
+        },
+        ar: {
+          tag: 'ستوديو وستريت وير',
+          title: 'هودي VISION أسود — لقطة قريبة',
+          desc: 'كادر أقرب في الاستوديو يبرز ملامح الوجه ونظرة العين والإضاءة النظيفة.'
+        }
+      },
+      {
+        id: 'look-4',
+        fileHint: 'IMG_6418.jpeg',
+        category: 'studio',
+        defaultImage: createStyledPlaceholder('STUDIO • 04', 'Maroon Zip Hoodie', '3/4 Turn Look (IMG_6418)', '#241218', '#f3e5ab'),
+        image: null,
+        en: {
+          tag: 'Studio & Streetwear',
+          title: 'Maroon Hoodie — 3/4 Profile',
+          desc: 'Layered maroon zip-up over white tee showing natural side-glance expression and styling versatility.'
+        },
+        ar: {
+          tag: 'ستوديو وستريت وير',
+          title: 'هودي عنابي — زاوية ثلاث أرباع',
+          desc: 'إطلالة كاجوال بالهودي العنابي وتيشيرت أبيض تبرز تنوع الزوايا وتناسق الملامح.'
+        }
+      },
+      {
+        id: 'look-5',
+        fileHint: 'IMG_6420.jpeg',
+        category: 'studio',
+        defaultImage: createStyledPlaceholder('STUDIO • 05', 'Maroon Zip Hoodie', 'Side Angle Portrait (IMG_6420)', '#211116', '#d4af37'),
+        image: null,
+        en: {
+          tag: 'Studio & Streetwear',
+          title: 'Maroon Hoodie — Side Angle',
+          desc: 'Crisp studio side-angle portrait highlighting jawline, hair texture, and brand logo placement.'
+        },
+        ar: {
+          tag: 'ستوديو وستريت وير',
+          title: 'هودي عنابي — بورتريه جانبي',
+          desc: 'لقطة جانبية واضحة في الاستوديو تبرز تفاصيل الوجه وتناسب إعلانات البراندات.'
+        }
+      },
+      {
+        id: 'look-6',
+        fileHint: '3C3BE476...jpeg',
+        category: 'smart',
+        defaultImage: createStyledPlaceholder('SMART • 06', 'Black Suit & White Shirt', 'Evening Full-Length', '#111622', '#d4af37'),
+        image: null,
+        en: {
+          tag: 'Smart & Evening',
+          title: 'Tailored Black Suit — Full Look',
+          desc: 'Sharp evening formalwear suited for real estate, corporate, hospitality, and luxury commercials.'
+        },
+        ar: {
+          tag: 'سمارت ومسائي',
+          title: 'بدلة سوداء وقميص أبيض — كاملة',
+          desc: 'إطلالة مسائية أنيقة تناسب إعلانات العقارات، الشركات، والفعاليات الراقية.'
+        }
+      },
+      {
+        id: 'look-7',
+        fileHint: 'fd77a90f...jpeg',
+        category: 'smart',
+        defaultImage: createStyledPlaceholder('SMART • 07', 'Suit Close-Up Portrait', 'Warm Approachable Smile', '#161922', '#f3e5ab'),
+        image: null,
+        en: {
+          tag: 'Smart & Evening',
+          title: 'Smart Blazer — Close-Up Portrait',
+          desc: 'Warm, camera-friendly close-up pairing a crisp white collar with a tailored dark jacket.'
+        },
+        ar: {
+          tag: 'سمارت ومسائي',
+          title: 'بورتريه قريب بالبدلة',
+          desc: 'تعبير وجه ودود ومريح للكاميرا يجمع بين القميص الأبيض والبليزر الأسود.'
+        }
+      },
+      {
+        id: 'look-8',
+        fileHint: 'IMG_7129.png',
+        category: 'lifestyle',
+        defaultImage: createStyledPlaceholder('ACTION • 08', 'Billiards Action Shot', 'One Shot. Pure Focus.', '#0d1d2b', '#38bdf8'),
+        image: null,
+        en: {
+          tag: 'Lifestyle & Action',
+          title: 'Billiards Action — Pure Focus',
+          desc: 'In-motion recreational frame demonstrating concentration, natural body language, and brand energy.'
+        },
+        ar: {
+          tag: 'لايف ستايل وحركة',
+          title: 'لقطة البلياردو — تركيز كامل',
+          desc: 'لقطة حركة أثناء اللعب تُظهر التركيز ولغة الجسد الطبيعية في الإعلانات الترفيهية.'
+        }
+      }
+    ];
+
+    const scripts = {
+      en: '"Hi, I’m Ahmed Khaled Saeed. I’m 172 cm tall, based in Egypt, and available for commercials, modeling, and acting. I speak Arabic, English, and Spanish. Thank you!"',
+      ar: '"أهلاً بيكم، أنا أحمد خالد سعيد. طولي 172 سم، مقيم في مصر، ومتاح للإعلانات، المودلينج، والتمثيل. بتكلم عربي، إنجليزي، وإسباني. شكراً ليكم!"',
+      es: '"Hola, soy Ahmed Khaled Saeed. Mido 172 cm, vivo en Egipto y estoy disponible para comerciales, modelaje y actuación. Hablo árabe, inglés y español. ¡Muchas gracias!"'
+    };
+
+    const translations = {
+      en: {
+        navName: 'AHMED KHALED SAEED',
+        navRole: 'Modeling • Commercials • Acting',
+        navCompCard: 'Comp Card',
+        navPortfolio: 'Lookbook (8)',
+        navShowreel: 'Intro Slate',
+        navBooking: 'Booking',
+        bookBtn: 'WhatsApp',
+        availabilityBadge: 'Available for Commercials, Modeling & Acting across Egypt',
+        heroSubtitle: 'MODELING • COMMERCIALS • ACTING',
+        heroFirstName: 'AHMED KHALED',
+        heroLastName: 'SAEED',
+        heroBio: 'Trilingual Egyptian commercial talent and model (Arabic, English & Spanish) bringing natural camera presence, expressive range, and effortless adaptability—from clean studio streetwear to sharp evening wear and dynamic action shoots.',
+        compCardHeader: 'DIGITAL COMP CARD / STATS',
+        copyBioBtn: 'Copy Comp Card',
+        statHeightLabel: 'Height',
+        statHeightVal: '172 cm',
+        statBaseLabel: 'Base',
+        statBaseVal: 'Egypt',
+        statLangLabel: 'Languages',
+        statLangVal: 'Arabic (EG), English, Spanish',
+        statLooksLabel: 'Signature Looks & Categories',
+        look1: 'Streetwear',
+        look2: 'Urban Casual',
+        look3: 'Smart / Evening',
+        look4: 'Lifestyle & Action',
+        ctaGallery: 'View 8 Selected Looks',
+        ctaContact: 'Send Casting Brief',
+        heroCardTag: 'Lead Shot • IMG_6410',
+        heroCardTitle: 'Black VISION Hoodie — Center',
+        heroCardHint: 'Drop or upload IMG_6410.jpeg here',
+        uploadBtn: 'Load Photo',
+        galleryEyebrow: 'CURATED 8-SHOT LOOKBOOK',
+        galleryTitle: 'Selected Portfolio Looks',
+        gallerySubtitle: 'Organized into your 3 strongest casting categories. Select all 8 of your photos at once using the batch button—or drop each photo onto its matching card—and your browser will save them automatically.',
+        batchUploadBtn: 'Batch Load All 8 Photos',
+        resetBtn: 'Reset',
+        tabAll: 'All Looks (8)',
+        tabStudio: 'Studio & Streetwear (5)',
+        tabSmart: 'Smart & Evening (2)',
+        tabLifestyle: 'Lifestyle & Action (1)',
+        replacePhotoBtn: 'Load Photo',
+        viewFullBtn: 'Inspect',
+        reelEyebrow: 'TRILINGUAL CASTING SLATE & REEL',
+        reelTitle: 'Intro Video & Self-Tape Script',
+        reelDesc: 'Speaking Arabic, English, and Spanish gives you a major edge in regional and international commercials. Use this ready-to-record 30-second intro slate below, and preview your video right here.',
+        copyShort: 'Copy',
+        uploadReelBtn: 'Preview Local Intro Video',
+        reelPlaceholderTitle: 'Showreel / Self-Tape Preview',
+        reelPlaceholderSub: 'Load your 30–45s intro slate or commercial scene from your phone/PC to preview it directly inside your portfolio.',
+        contactEyebrow: 'CASTING & BOOKINGS',
+        contactTitle: 'Book Ahmed Khaled Saeed',
+        contactSubtitle: 'Reach out directly via WhatsApp or Instagram for commercial shoots, lookbooks, brand campaigns, and acting auditions.',
+        directChannelsTitle: 'Direct Contact Channels',
+        phoneLabel: 'Phone / WhatsApp',
+        instaLabel: 'Instagram',
+        langSummaryLabel: 'Spoken Languages',
+        langSummaryVal: 'Arabic (Egyptian) • English • Spanish',
+        waBtn: 'Chat on WhatsApp',
+        igBtn: '@akhaledd14',
+        formTitle: 'Send a Casting Brief via WhatsApp',
+        formNameLabel: 'Production / Brand / Casting Director',
+        formTypeLabel: 'Project Type',
+        optComm: 'TV / Digital Commercial',
+        optModel: 'Fashion / Streetwear Modeling',
+        optAct: 'Acting Role / Series / Film',
+        optLife: 'Brand Campaign / Lifestyle Shoot',
+        formMsgLabel: 'Shoot Details, Location & Dates',
+        formSubmit: 'Send Brief on WhatsApp',
+        footerRights: 'All rights reserved.'
+      },
+      ar: {
+        navName: 'أحمد خالد سعيد',
+        navRole: 'مودلينج • إعلانات • تمثيل',
+        navCompCard: 'البيانات والقياسات',
+        navPortfolio: 'معرض الصور (8)',
+        navShowreel: 'الفيديو التعريفي',
+        navBooking: 'التواصل والحجز',
+        bookBtn: 'واتساب',
+        availabilityBadge: 'متاح للإعلانات، المودلينج، والتمثيل في جميع أنحاء مصر',
+        heroSubtitle: 'مودلينج • إعلانات • تمثيل',
+        heroFirstName: 'أحمد خالد',
+        heroLastName: 'سعيد',
+        heroBio: 'وجه إعلاني وموديل مصري يتحدث ثلاث لغات (العربية، الإنجليزية، والإسبانية)، يتميز بحضور طبيعي ومريح أمام الكاميرا وتنوع في الأداء؛ من إطلالات الستريت وير في الاستوديو إلى البدلة الرسمية ولقطات الحركة واللايف ستايل.',
+        compCardHeader: 'البطاقة التعريفية / COMP CARD',
+        copyBioBtn: 'نسخ البيانات',
+        statHeightLabel: 'الطول',
+        statHeightVal: '172 سم',
+        statBaseLabel: 'المكان',
+        statBaseVal: 'مصر',
+        statLangLabel: 'اللغات',
+        statLangVal: 'العربية (مصرية)، الإنجليزية، الإسبانية',
+        statLooksLabel: 'الستايلات والتصنيفات',
+        look1: 'ستريت وير',
+        look2: 'كاجوال عصري',
+        look3: 'سمارت / مسائي',
+        look4: 'لايف ستايل وحركة',
+        ctaGallery: 'استعرض الـ 8 إطلالات المختارة',
+        ctaContact: 'إرسال تفاصيل كاستينج',
+        heroCardTag: 'الصورة الرئيسية • IMG_6410',
+        heroCardTitle: 'هودي VISION أسود — وقفة أمامية',
+        heroCardHint: 'اسحب أو ارفع صورة IMG_6410.jpeg هنا',
+        uploadBtn: 'رفع الصورة',
+        galleryEyebrow: 'معرض الأعمال المختار (8 صور)',
+        galleryTitle: 'إطلالات المودلينج والإعلانات',
+        gallerySubtitle: 'مرتبة في أقوى 3 تصنيفات للكاستينج. يمكنك تحديد الـ 8 صور دفعة واحدة من زر الرفع الجماعي—أو سحب كل صورة لبطاقتها—وسيتم حفظها تلقائياً في متصفحك.',
+        batchUploadBtn: 'رفع الـ 8 صور دفعة واحدة',
+        resetBtn: 'إعادة ضبط',
+        tabAll: 'كل الإطلالات (8)',
+        tabStudio: 'ستوديو وستريت وير (5)',
+        tabSmart: 'سمارت ومسائي (2)',
+        tabLifestyle: 'لايف ستايل وحركة (1)',
+        replacePhotoBtn: 'رفع الصورة',
+        viewFullBtn: 'تكبير',
+        reelEyebrow: 'فيديو التعريف والتمثيل (3 لغات)',
+        reelTitle: 'سكريبت الفيديو التعريفي والـ Showreel',
+        reelDesc: 'تحدثك بالعربية والإنجليزية والإسبانية يمنحك ميزة قوية في الإعلانات المحلية والدولية. استخدم السكريبت الجاهز بالأسفل لتصوير فيديو 30 ثانية ومعاينته هنا.',
+        copyShort: 'نسخ',
+        uploadReelBtn: 'معاينة فيديو من جهازك',
+        reelPlaceholderTitle: 'معاينة الفيديو التعريفي',
+        reelPlaceholderSub: 'اختر فيديو تعريفي قصير (30–45 ثانية) من هاتفك أو جهازك لمعاينته مباشرة داخل البورتفوليو.',
+        contactEyebrow: 'الكاستينج والحجوزات',
+        contactTitle: 'تواصل مع أحمد خالد سعيد',
+        contactSubtitle: 'تواصل مباشرة عبر واتساب أو إنستجرام للحملات الإعلانية، جلسات تصوير البراندات، وأدوار التمثيل.',
+        directChannelsTitle: 'قنوات التواصل المباشر',
+        phoneLabel: 'الهاتف / واتساب',
+        instaLabel: 'إنستجرام',
+        langSummaryLabel: 'اللغات التي يتحدثها',
+        langSummaryVal: 'العربية (مصرية) • الإنجليزية • الإسبانية',
+        waBtn: 'تواصل واتساب',
+        igBtn: '@akhaledd14',
+        formTitle: 'إرسال تفاصيل مشروع عبر واتساب',
+        formNameLabel: 'شركة الإنتاج / البراند / مخرج الكاستينج',
+        formTypeLabel: 'نوع المشروع',
+        optComm: 'إعلان تلفزيوني أو رقمي',
+        optModel: 'مودلينج ملابس / ستريت وير',
+        optAct: 'دور تمثيلي / مسلسل / فيلم',
+        optLife: 'حملة براند / لايف ستايل',
+        formMsgLabel: 'تفاصيل التصوير، المكان والمواعيد',
+        formSubmit: 'إرسال التفاصيل على واتساب',
+        footerRights: 'جميع الحقوق محفوظة.'
+      }
+    };
+
+    // Load persisted images from localStorage if available
+    function loadSavedImages() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('aks_portfolio_photos_v1') || '{}');
+        galleryItems.forEach(item => {
+          item.image = saved[item.id] || item.defaultImage;
+        });
+        const heroImg = document.getElementById('hero-photo-img');
+        if (heroImg) {
+          heroImg.src = saved['hero'] || galleryItems[0].image;
+        }
+      } catch (e) {
+        galleryItems.forEach(item => {
+          item.image = item.defaultImage;
+        });
+        const heroImg = document.getElementById('hero-photo-img');
+        if (heroImg) heroImg.src = galleryItems[0].image;
+      }
+    }
+
+    function savePhotoToStorage(key, dataUrl) {
+      try {
+        const saved = JSON.parse(localStorage.getItem('aks_portfolio_photos_v1') || '{}');
+        saved[key] = dataUrl;
+        localStorage.setItem('aks_portfolio_photos_v1', JSON.stringify(saved));
+      } catch (e) {
+        // Storage quota fallback: image still renders in active session
+      }
+    }
+
+    function resetSavedPhotos() {
+      try {
+        localStorage.removeItem('aks_portfolio_photos_v1');
+      } catch (e) {}
+      loadSavedImages();
+      renderGallery();
+      showToast(currentLang === 'en' ? 'Placeholders restored' : 'تمت إعادة ضبط الصور');
+    }
+
+    // Render 8-Card Lookbook Grid
+    function renderGallery() {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = currentFilter === 'all'
+        ? galleryItems
+        : galleryItems.filter(item => item.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const content = item[currentLang];
+        const replaceLabel = translations[currentLang].replacePhotoBtn;
+        const inspectLabel = translations[currentLang].viewFullBtn;
+
+        return `
+          <article
+            id="card-${item.id}"
+            ondragover="handleDragOver(event, 'card-${item.id}')"
+            ondragleave="handleDragLeave(event, 'card-${item.id}')"
+            ondrop="handleCardDrop(event, '${item.id}')"
+            class="look-card glass-panel rounded-3xl p-3 border border-white/10 flex flex-col justify-between"
+          >
+            <div>
+              <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-zinc-950 group">
+                <img
+                  id="img-${item.id}"
+                  src="${item.image}"
+                  alt="${content.title}"
+                  class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-105 cursor-pointer"
+                  onclick="openLightbox('${item.id}')"
+                />
+
+                <!-- Category Badge -->
+                <span class="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-amber-300">
+                  ${content.tag}
+                </span>
+
+                <!-- Bottom Controls -->
+                <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/95 via-black/60 to-transparent flex items-center justify-between gap-1.5">
+                  <button
+                    type="button"
+                    onclick="openLightbox('${item.id}')"
+                    class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs font-medium flex items-center gap-1 transition cursor-pointer"
+                  >
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>${inspectLabel}</span>
+                  </button>
+
+                  <label
+                    for="input-${item.id}"
+                    class="cursor-pointer px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-bold flex items-center gap-1 transition shadow-md"
+                  >
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                    <span>${replaceLabel}</span>
+                  </label>
+                  <input
+                    id="input-${item.id}"
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="handleCardFileSelect(event, '${item.id}')"
+                  />
+                </div>
+              </div>
+
+              <div class="pt-3.5 px-1 pb-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-white font-bold text-sm sm:text-base leading-snug">${content.title}</h3>
+                </div>
+                <p class="text-zinc-400 text-xs mt-1 leading-relaxed">${content.desc}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Category Filter
+    function filterGallery(category, btnEl) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-zinc-950', 'font-bold');
+        btn.classList.add('bg-zinc-900', 'text-zinc-300', 'font-medium', 'border', 'border-white/10');
+      });
+      btnEl.classList.remove('bg-zinc-900', 'text-zinc-300', 'font-medium', 'border', 'border-white/10');
+      btnEl.classList.add('bg-amber-400', 'text-zinc-950', 'font-bold');
+      renderGallery();
+    }
+
+    // Compress & Load Image File cleanly for smooth rendering + localStorage persistence
+    function processImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1200;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.86));
+        };
+        img.onerror = function () {
+          callback(e.target.result);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Hero Upload & Drag-Drop
+    function handleHeroFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      processImageFile(file, (dataUrl) => {
+        document.getElementById('hero-photo-img').src = dataUrl;
+        savePhotoToStorage('hero', dataUrl);
+        // Also update look-1 if still using default placeholder
+        if (galleryItems[0].image === galleryItems[0].defaultImage) {
+          galleryItems[0].image = dataUrl;
+          savePhotoToStorage('look-1', dataUrl);
+          renderGallery();
+        }
+        showToast(currentLang === 'en' ? 'Lead photo updated!' : 'تم تحديث الصورة الرئيسية!');
+      });
+    }
+
+    function handleHeroDrop(event) {
+      event.preventDefault();
+      document.getElementById('hero-dropzone').classList.remove('drag-over');
+      const file = event.dataTransfer.files && event.dataTransfer.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      processImageFile(file, (dataUrl) => {
+        document.getElementById('hero-photo-img').src = dataUrl;
+        savePhotoToStorage('hero', dataUrl);
+        showToast(currentLang === 'en' ? 'Lead photo loaded!' : 'تم تحميل الصورة الرئيسية!');
+      });
+    }
+
+    // Single Card Upload & Drag-Drop
+    function handleCardFileSelect(event, itemId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      assignFileToCard(file, itemId);
+    }
+
+    function handleCardDrop(event, itemId) {
+      event.preventDefault();
+      const cardEl = document.getElementById(`card-${itemId}`);
+      if (cardEl) cardEl.classList.remove('drag-over');
+      const file = event.dataTransfer.files && event.dataTransfer.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      assignFileToCard(file, itemId);
+    }
+
+    function assignFileToCard(file, itemId) {
+      processImageFile(file, (dataUrl) => {
+        const target = galleryItems.find(i => i.id === itemId);
+        if (target) {
+          target.image = dataUrl;
+          savePhotoToStorage(itemId, dataUrl);
+          if (itemId === 'look-1') {
+            document.getElementById('hero-photo-img').src = dataUrl;
+            savePhotoToStorage('hero', dataUrl);
+          }
+          renderGallery();
+          showToast(currentLang === 'en' ? 'Photo added to lookbook!' : 'تمت إضافة الصورة للمعرض!');
+        }
+      });
+    }
+
+    // Batch Upload All 8 Photos at Once
+    function handleBatchUpload(event) {
+      const files = Array.from(event.target.files || []).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      const count = Math.min(files.length, galleryItems.length);
+      let loaded = 0;
+
+      files.slice(0, count).forEach((file, index) => {
+        const targetItem = galleryItems[index];
+        processImageFile(file, (dataUrl) => {
+          targetItem.image = dataUrl;
+          savePhotoToStorage(targetItem.id, dataUrl);
+          if (index === 0) {
+            document.getElementById('hero-photo-img').src = dataUrl;
+            savePhotoToStorage('hero', dataUrl);
+          }
+          loaded++;
+          if (loaded === count) {
+            renderGallery();
+            showToast(
+              currentLang === 'en'
+                ? `Loaded ${count} photo(s) into your lookbook!`
+                : `تم تحميل ${count} صور في معرض أعمالك!`
+            );
+          }
+        });
+      });
+    }
+
+    function handleDragOver(event, elId) {
+      event.preventDefault();
+      const el = document.getElementById(elId);
+      if (el) el.classList.add('drag-over');
+    }
+
+    function handleDragLeave(event, elId) {
+      const el = document.getElementById(elId);
+      if (el) el.classList.remove('drag-over');
+    }
+
+    // Lightbox Functions
+    function openLightbox(itemId) {
+      const item = galleryItems.find(i => i.id === itemId);
+      if (!item) return;
+      const content = item[currentLang];
+      document.getElementById('lightbox-img').src = item.image;
+      document.getElementById('lightbox-tag').textContent = content.tag;
+      document.getElementById('lightbox-title').textContent = content.title;
+      document.getElementById('lightbox-desc').textContent = content.desc;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox') forceCloseLightbox();
+    }
+
+    function forceCloseLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // Showreel Video Preview
+    function handleVideoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const player = document.getElementById('reel-player');
+      const placeholder = document.getElementById('reel-placeholder');
+      player.src = url;
+      player.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      showToast(currentLang === 'en' ? 'Intro video loaded!' : 'تم تحميل الفيديو للمعاينة!');
+    }
+
+    // Trilingual Casting Slate Script Switcher
+    function switchScript(lang) {
+      currentScriptLang = lang;
+      ['en', 'ar', 'es'].forEach(code => {
+        const btn = document.getElementById(`script-btn-${code}`);
+        if (code === lang) {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-zinc-950 cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-medium bg-zinc-800 text-zinc-300 hover:text-white cursor-pointer';
+        }
+      });
+      const scriptEl = document.getElementById('script-text');
+      scriptEl.textContent = scripts[lang];
+      scriptEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    }
+
+    function copyScript() {
+      copyTextValue(scripts[currentScriptLang]);
+    }
+
+    // Toggle English / Arabic UI
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      renderGallery();
+      showToast(currentLang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+    }
+
+    // Copy Comp Card Text (Includes Spanish, +201010737337, @akhaledd14)
+    function copyCompCardText() {
+      const text = currentLang === 'en'
+        ? `AHMED KHALED SAEED — Modeling | Commercials | Acting\nBase: Egypt | Height: 172 cm\nLanguages: Arabic (Native/Egyptian), English, Spanish\nLooks: Streetwear, Urban Casual, Smart/Evening, Lifestyle & Action\nPhone / WhatsApp: +201010737337 | Instagram: @akhaledd14`
+        : `أحمد خالد سعيد — مودلينج | إعلانات | تمثيل\nالمكان: مصر | الطول: 172 سم\nاللغات: العربية (مصرية)، الإنجليزية، الإسبانية\nالستايل: ستريت وير، كاجوال عصري، سمارت/مسائي، لايف ستايل وحركة\nهاتف / واتساب: +201010737337 | إنستجرام: @akhaledd14`;
+
+      copyToClipboard(text, currentLang === 'en' ? 'Comp Card copied!' : 'تم نسخ بيانات الـ Comp Card!');
+    }
+
+    function copyTextValue(val) {
+      copyToClipboard(val, currentLang === 'en' ? `Copied: ${val}` : `تم النسخ: ${val}`);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast(currentLang === 'en' ? 'Unable to copy' : 'تعذر النسخ');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Direct WhatsApp Casting Brief Submission
+    function handleWhatsAppBriefSubmit(event) {
+      event.preventDefault();
+      const sender = document.getElementById('brief-sender').value.trim();
+      const type = document.getElementById('brief-type').value;
+      const details = document.getElementById('brief-details').value.trim();
+
+      const msg = encodeURIComponent(
+        `Hello Ahmed Khaled Saeed,\n\n*Casting / Booking Inquiry*\n• From: ${sender}\n• Project Type: ${type}\n• Details: ${details}`
+      );
+      window.open(`https://wa.me/201010737337?text=${msg}`, '_blank', 'noopener,noreferrer');
+      showToast(currentLang === 'en' ? 'Opening WhatsApp with your brief...' : 'جاري فتح واتساب لإرسال التفاصيل...');
+    }
+
+    // Toast Controller
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      loadSavedImages();
+      renderGallery();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
